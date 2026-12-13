@@ -5,7 +5,7 @@
 
 // A fully native 8-bit Sound Synthesizer using Web Audio API.
 // Eliminates external asset loading risks and delivers authentic arcade SFX and music.
-type TrackName = '1-1' | '1-2' | '1-3' | '1-4' | '1-5' | '1-6' | '1-7' | '1-8' | 'GAMEOVER' | 'VICTORY';
+type TrackName = '1-1' | '1-2' | '1-3' | '1-4' | '1-5' | '1-6' | '1-7' | '1-8' | 'ENDLESS' | 'GAMEOVER' | 'VICTORY';
 type WaveType = 'square' | 'triangle' | 'sine' | 'sawtooth';
 
 export type SFXName =
@@ -623,6 +623,14 @@ const TRACKS: Record<TrackName, TrackDef> = {
     bass: [110, 0, 110, 0, 116, 0, 110, 0, 98, 0, 110, 0, 116, 0, 130, 116],
     lead: [330, 0, 277, 0, 330, 392, 0, 330, 0, 262, 0, 294, 0, 330, 0, 0],
     tempo: 150, wave: 'sawtooth', bassWave: 'sawtooth', bassVolume: 0.06, leadVolume: 0.045
+  },
+  // A dedicated, calm-but-driving track for endless mode. It deliberately avoids
+  // the harsh sawtooth + square combination and the fast tempo of the boss cue
+  // (1-4) it previously reused, so a long run stays pleasant to listen to.
+  'ENDLESS': {
+    bass: [131, 0, 196, 0, 262, 0, 196, 0, 175, 0, 220, 0, 262, 0, 196, 0],
+    lead: [523, 0, 659, 0, 784, 0, 659, 0, 587, 0, 698, 0, 784, 0, 659, 0],
+    tempo: 118, wave: 'triangle', bassWave: 'triangle', bassVolume: 0.06, leadVolume: 0.04
   },
   'GAMEOVER': {
     bass: [196, 0, 0, 0, 156, 0, 0, 0, 131, 0, 0, 0, 110, 0, 0, 0],

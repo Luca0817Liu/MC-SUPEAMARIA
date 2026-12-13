@@ -60,10 +60,12 @@ const launcher = puppeteer.default || puppeteer;
   });
   check('a rank badge (S/A/B/C) is displayed', !!rankShown, `rank=${rankShown}`);
 
-  const breakdownShown = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('span')).some(s => /评级明细/.test(s.textContent || ''))
+  // The settlement screen now shows only the final total score (no step-by-step
+  // rating breakdown with +points rows and a "TOTAL / 100" sum).
+  const breakdownHidden = await page.evaluate(() =>
+    !Array.from(document.querySelectorAll('span')).some(s => /评级明细|SCORE BREAKDOWN/.test(s.textContent || ''))
   );
-  check('the score breakdown panel is shown', breakdownShown);
+  check('the score breakdown panel is hidden (final score only)', breakdownHidden);
 
   // The save file must record the clear and unlock stage 1-2.
   const save = await page.evaluate(() =>

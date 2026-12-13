@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { RotateCcw, Home, Award, ArrowRight, Skull, Trophy, Target, Zap, Timer } from 'lucide-react';
+import { RotateCcw, Home, Award, ArrowRight, Skull, Trophy, Zap, Timer } from 'lucide-react';
 import { Rank, RunStats, StageName } from '../types';
 import { audio } from '../utils/audio';
 
@@ -243,28 +243,6 @@ export default function GameOverMenu({
             </div>
           </div>
         </div>
-
-        {/* Rating breakdown */}
-        {status === 'VICTORY' && result && (
-          <div className="bg-black/25 border border-white/15 p-3 text-left mb-4">
-            <span className="font-retro text-[9px] text-[#f3ad2e] flex items-center gap-1 mb-2">
-              <Target className="w-3 h-3" /> 评级明细 SCORE BREAKDOWN
-            </span>
-            <div className="space-y-1">
-              {result.breakdown.map((row) => (
-                <div key={row.label} className="flex justify-between items-center text-[10px]">
-                  <span className="text-gray-300">{row.label}</span>
-                  <span className="font-mono text-gray-400">{row.value}</span>
-                  <span className="font-retro text-[#7dd3fc] w-10 text-right">+{row.points}</span>
-                </div>
-              ))}
-              <div className="flex justify-between items-center border-t border-white/10 pt-1 mt-1 text-[10px]">
-                <span className="font-retro text-gray-400">TOTAL</span>
-                <span className="font-retro text-[#ffd700]">{result.total} / 100</span>
-              </div>
-            </div>
-          </div>
-        )}
 
         <p className="text-[11px] sm:text-xs text-gray-300 font-mono text-center italic mb-5 sm:mb-8 border-l-2 border-white/30 pl-2 leading-relaxed min-h-[2rem]">
           {displayedText || '\u00a0'}

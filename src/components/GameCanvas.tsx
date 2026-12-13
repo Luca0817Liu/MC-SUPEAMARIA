@@ -1281,6 +1281,9 @@ export default function GameCanvas({
     act.vy = Math.min(8, act.vy + 0.3);
     act.y += act.vy;
     act.isGrounded = false;
+    // Only shoot (and make noise) when near the player; off-screen blazes
+    // otherwise pepper the endless run with fireball chirps.
+    if (Math.abs(act.x - p.x) > 900) return;
     act.cooldown = (act.cooldown ?? 90) - 1;
     if (act.cooldown <= 0) {
       act.cooldown = 110 + Math.floor(Math.random() * 60);
@@ -1317,6 +1320,8 @@ export default function GameCanvas({
     resolveActorVerticalCollision(act);
     act.x += act.vx * mode.enemySpeedMul;
     resolveActorHorizontalCollision(act, act.vx);
+    // Only lob a bone (with its SFX) when the skeleton is near the player.
+    if (Math.abs(act.x - g.player.x) > 900) return;
     act.cooldown = (act.cooldown ?? 100) - 1;
     if (act.cooldown <= 0) {
       act.cooldown = 120 + Math.floor(Math.random() * 70);
@@ -1457,12 +1462,18 @@ export default function GameCanvas({
     );
     g.bossX += (idealBossX - g.bossX) * 0.05;
 
+    // Only engage the player (dive + fireballs + their SFX) when the dragon is
+    // actually close. In endless mode the dragon is active from the start but
+    // sits far ahead in its arena; without this gate it spams EXPLODE/FIREBALL
+    // sound effects for the whole run, which reads as "continuous noise".
+    const inBossRange = Math.abs(g.bossX - g.player.x) < 1200;
+
     // Dive attack.
-    if (def.dive && g.bossDiving) {
+    if (inBossRange && def.dive && g.bossDiving) {
       g.bossDiving = false;
       g.bossAttackTimer = def.attackCooldown;
     }
-    if (def.dive && !g.bossDiving && g.bossAttackTimer > def.attackCooldown - 30) {
+    if (inBossRange && def.dive && !g.bossDiving && g.bossAttackTimer > def.attackCooldown - 30) {
       g.bossDiving = true;
       const dx = g.player.x - g.bossX;
       const dy = g.player.y - g.bossY;
@@ -1475,35 +1486,37 @@ export default function GameCanvas({
       audio.playSFX('EXPLODE');
     }
 
-    // Fireball volley.
-    g.bossAttackTimer++;
-    if (g.bossAttackTimer > def.attackCooldown) {
-      g.bossAttackTimer = 0;
-      audio.playSFX('FIREBALL');
-      const shots = g.bossPhase === 2 ? 3 : 1;
-      for (let i = 0; i < shots; i++) {
-        const spread = (i - (shots - 1) / 2) * 0.35;
-        const dx = g.player.x - g.bossX;
-        const dy = g.player.y - g.bossY;
-        const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
-        const angle = Math.atan2(dy, dx) + spread;
-        g.actors.push({
-          id: Math.random().toString(),
-          type: 'BOSS_FIRE',
-          x: g.bossX,
-          y: g.bossY + 20,
-          vx: Math.cos(angle) * 4.5,
-          vy: Math.sin(angle) * 4.5,
-          width: 14,
-          height: 14,
-          direction: -1,
-          isGrounded: false,
-          health: 1,
-          state: 'WALKING',
-          stateTimer: 0
-        });
+    // Fireball volley (also only when the dragon is near the player).
+    if (inBossRange) {
+      g.bossAttackTimer++;
+      if (g.bossAttackTimer > def.attackCooldown) {
+        g.bossAttackTimer = 0;
+        audio.playSFX('FIREBALL');
+        const shots = g.bossPhase === 2 ? 3 : 1;
+        for (let i = 0; i < shots; i++) {
+          const spread = (i - (shots - 1) / 2) * 0.35;
+          const dx = g.player.x - g.bossX;
+          const dy = g.player.y - g.bossY;
+          const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+          const angle = Math.atan2(dy, dx) + spread;
+          g.actors.push({
+            id: Math.random().toString(),
+            type: 'BOSS_FIRE',
+            x: g.bossX,
+            y: g.bossY + 20,
+            vx: Math.cos(angle) * 4.5,
+            vy: Math.sin(angle) * 4.5,
+            width: 14,
+            height: 14,
+            direction: -1,
+            isGrounded: false,
+            health: 1,
+            state: 'WALKING',
+            stateTimer: 0
+          });
+        }
+        spawnParticles(g.bossX, g.bossY + 20, 'FIRE', '#a21caf', 10);
       }
-      spawnParticles(g.bossX, g.bossY + 20, 'FIRE', '#a21caf', 10);
     }
 
     // --- Melee damage: the player can stomp the dragon's head ---------------
@@ -2237,7 +2250,7 @@ function resolveLevel(stage: StageName): LevelDef {
 
 function musicTrackFor(stage: StageName, theme: LevelDef['theme']): any {
   if (stage === 'DAILY') return '1-5';
-  if (stage === 'ENDLESS') return '1-4';
+  if (stage === 'ENDLESS') return 'ENDLESS';
   const map: Record<string, any> = {
     '1-1': '1-1', '1-2': '1-2', '1-3': '1-3', '1-4': '1-4',
     '1-5': '1-5', '1-6': '1-6', '1-7': '1-7', '1-8': '1-8'
