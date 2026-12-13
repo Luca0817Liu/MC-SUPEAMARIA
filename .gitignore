@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Verification artifacts
+shots/
+__probe_out__.mjs
+__probe_entry__.ts

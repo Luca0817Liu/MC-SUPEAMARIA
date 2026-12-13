@@ -1,49 +1,213 @@
-# Minecraft Mario (Super Craft Bros - Vibrant Edition) 🎮
+# Super Craft Bros (Minecraft Mario) 🎮
 
-An elite, full-featured retro Mario platformer set inside a fully custom-textured pixelated Minecraft block engine. Built with modern high-performance React 19, TypeScript, Vite, and tailwindcss v4.
-
----
-
-## 🌟 Core Gameplay Features
-
-1. **Procedural Retro Canvas Engine**: Features real-time voxel block shading, pixelated grass canopy fringes, stone cracks, clay bricks, pipes, background clouds, and fluid dynamic player/enemy movement.
-2. **Four Intense Stages**:
-   - **World 1-1 (Classic Plains)**: Sunny weather with creepers and simple jumps.
-   - **World 1-2 (Nether Underground)**: Brick-underworld layouts, magma cubes, and gold bricks.
-   - **World 1-3 (Sky Void Islands)**: Intricate double-jump platforms and high-stakes dropoffs.
-   - **World 1-4 (The End Boss Realm)**: Obsidian pillars, Ender Dragon Boss throwing heat-seeking fireballs, with ultimate portal flags!
-3. **Immersive Audio Engine**: Hand-crafted square wave sound effects for stomps, jumping, damage, and separate stage-themed soundtracks.
-4. **Fluid Input Controllers**: Comprehensive support for computer keyboard keys (`WASD`, arrow controllers, space jump) and high-touch dual-layout mobile digital D-PAD and buttons:
-   - **A button** for jump & double jumping.
-   - **B button** to shoot explosive fireball waves in Fire Form.
+一个以 **Minecraft 美术风格** + **马里奥玩法** 为核心的复古横版跳跃游戏。
+使用 **React 19 + TypeScript + Vite + Tailwind v4** 构建，游戏引擎为自研的
+**Canvas 2D 体素渲染器**，音频为纯 **Web Audio 8-bit 合成器**（零外部素材）。
 
 ---
 
-## 🚀 Newly Implemented Systems (Release v1.2)
+## 🎮 游戏特色
 
-### 1. Retro Tips Marquee Ticker 💡
-Addressed the critical readability bug by introducing an elegant horizontal marquee container on the Retry Game Over screen, showcasing survival strategies like secret areas, powerup properties, and stage key setups.
+### 8 个手工关卡（参考 Minecraft 维度设计）
 
-### 2. Tactile Speed Control Panel ⚡ (New Feature!)
-Equipped the Ticker with convenient speed mode indicators. Users can now click or tap any speed preset instantly to personalize their reading experience:
-- **`||` (Pause)**: Completely halts character movement to analyze comprehensive tips.
-- **`S` (Slow [0.5x])**: Gentle, highly relaxed horizontal scrolling (45 seconds cycle).
-- **`M` (Normal [1.0x])**: Standard, comfortable reading speed (25 seconds cycle).
-- **`F` (Fast [1.5x])**: High-velocity scrolling rotation (15 seconds cycle).
+| 关卡 | 名称 | 主题 | 特色 |
+|---|---|---|---|
+| 1-1 | 方块草原 | Overworld | 教学关 · 熟悉的跳跃手感 |
+| 1-2 | 地下矿道 | Underground | 圆石洞穴 · 钻石矿脉 |
+| 1-3 | 空岛浮空城 | The Sky | 二段跳挑战 · 多段深渊 |
+| 1-4 | 下界要塞 | Nether | 熔岩池 · **末影龙 Boss** |
+| 1-5 | 蘑菇岛 | Mushroom Island | 巨型菌菇 · 原木平台 |
+| 1-6 | 海洋神殿 | Ocean Monument | 水下回廊 · 游泳 · 河豚怪 |
+| 1-7 | 沙漠神殿 | Desert Temple | 流沙地形 · 红石机关 |
+| 1-8 | 末地 | The End | 紫黑虚空 · **强化末影龙 Boss（16 HP · 3 阶段 · 俯冲）** |
+
+每关都配有独立 BGM、专属背景、隐藏密室与秘密方块。
+
+### 三种游戏模式
+
+- **普通模式** — 3 条命 · 检查点 · 完整关卡
+- **硬核模式** — 2 条命 · 巨大形态一击致死 · 死亡分数减半 · 敌人更强更快 · **1.6x 分数**
+- **无尽模式** — 无限生命 · 程序化生成 · 难度随时间持续攀升
+
+### 额外玩法
+
+- **每日挑战（Daily）** — 以日期为种子生成关卡，全服同图，可反复冲榜
+- **连击系统（Combo）** — 连续击杀累积倍率（最高 x5），空中连踩有额外 **AIR CHAIN** 加成
+- **通关评级** — 依据 *金币 / 用时 / 无伤 / 密室 / 最高连击* 打出 **S / A / B / C**
+- **关卡解锁** — 通关逐级解锁，记录每关最佳分数与评级
+- **检查点** — 沿途旗帜记录进度，死亡后从最近检查点复活（**不再清空分数**）
+- **隐藏密室** — 6 个主题密室（草原 / 紫晶洞 / 云顶 / 熔岩 / 蘑菇王国 / 海晶石），
+  入口管道会呼吸发光提示，可获得专属奖励道具
+
+### 敌人图鉴（11 种）
+
+| 敌人 | 行为 |
+|---|---|
+| 僵尸 Zombie | 基础巡逻 |
+| 海龟 Turtle | 踩扁成龟壳，可踢飞反弹连撞 |
+| 苦力怕 Creeper | 靠近引信闪烁后爆炸，**爆炸会炸碎砖块** |
+| 蜘蛛 Spider | 沿墙壁/天花板攀爬，向玩家俯冲 |
+| 史莱姆 Slime | 跳跃追击玩家 |
+| 末影人 Enderman | 瞬移逼近玩家 |
+| 烈焰人 Blaze | 悬浮并三连发射火球 |
+| 骷髅 Skeleton | 抛射骨箭 |
+| 末影龙 Boss | 悬停 + 吐息火球 + 俯冲，**可踩头破血** |
 
 ---
 
-## 🛠️ Build and Development
+## 🕹️ 操作
 
-- **Run Dev Server Locally**:
-  ```bash
-  npm run dev
-  ```
-- **Lint the Codebase**:
-  ```bash
-  npm run lint
-  ```
-- **Build Production Static Code**:
-  ```bash
-  npm run build
-  ```
+### 键盘
+
+| 按键 | 功能 |
+|---|---|
+| `← →` / `A D` | 左右移动（带惯性与转身加速） |
+| `↑` / `W` / `空格` | 跳跃 —— **按住跳得更高**，空中可二段跳 |
+| `Shift` | 冲刺（最高速度 3.0 → 5.6） |
+| `↓` / `S` | 站在管道上进入隐藏密室 |
+| `X` / `F` | 火焰形态发射火球 |
+| `P` / `Esc` | 暂停 / 打开设置 |
+
+### 主菜单键盘操作
+
+| 按键 | 功能 |
+|---|---|
+| `空格` / `回车` | 进入游戏 |
+| `← →` / `A D` | 切换关卡（自动跳过未解锁的关卡） |
+| `↑ ↓` / `W S` | 切换游戏模式（普通 / 硬核 / 无尽） |
+| `T` | 打开/关闭教程 |
+| `M` | 静音开关 |
+| `Esc` | 关闭当前面板 |
+
+### 触屏
+
+底部虚拟按键：**← →**（左）、**↓**（进管道）、**⚡ 冲刺**、**FIRE 火球**、**JUMP 跳跃**（长按更高）。
+
+---
+
+## ✨ 手感与工程改进
+
+### 移动系统（全新重写）
+
+- **可变跳跃高度** —— 按住跳跃键时重力减半（0.34 → 0.12），松手立刻加剧（×0.55）。
+  实测轻点跳约 **34px**，长按跳约 **263px**
+- **土狼时间（Coyote Time）** —— 离开平台后仍有 7 帧可以起跳
+- **跳跃缓冲（Jump Buffer）** —— 落地前 8 帧按跳跃，落地瞬间自动起跳
+- **冲刺系统** —— `Shift` 或星星状态自动进入冲刺
+- **形态速度差异** —— 小 3.0 / 大 3.6 / 火焰 3.9
+- **固定步长物理** —— 60Hz 固定时间步，帧率无关
+
+### 相机（丝滑跟随）
+
+原先的画面拉动有三处硬伤，全部已修：
+
+| 问题 | 原因 | 现在的做法 |
+|---|---|---|
+| 转身时画面猛地一甩 | 前瞻偏移 `facing * 60` 瞬间翻转，目标一帧内跳 120px | 前瞻改为**缓动**逼近朝向（`exp(-6/60)`），转身平滑过渡 |
+| 快慢速度下手感不一致 | 固定 `* 0.12` 线性插值依赖帧率 | 改为**指数平滑**（每秒速率），30/60/144fps 手感完全一致 |
+| 死亡重生后画面硬切 300px | `respawn()` 直接给 `cameraX` 赋值 | 改为**甩镜 whip-pan**：每帧最多移动 26px，且速度由快到慢缓出 |
+
+实测：跑动时相机每帧位移 0.3 → 3.0px 平滑增长；转身瞬间最大位移 **1.2px**（原先约 120px）；
+重生回弹从 **-93 → -52 → -34 → -24 → -18 → -13** 逐级减速，无任何硬切。
+
+### 积分显示规则
+
+- **第一关（1-1）实时显示分数** —— 它同时是教学关，让玩家学会分数规则
+- **第二关起隐藏实时分数** —— HUD 显示 `•••••`，连击提示只显示倍率不显示点数
+- **通关结算时给出最终结果** —— 大号 `FINAL SCORE` + 金币/用时/无伤/密室/连击五项评级明细
+- 顺带优化：分数回调只在数值真正变化时触发 React 更新，避免无谓重渲染
+
+### 渲染性能
+
+- **方块贴图预渲染缓存** —— 每种方块只绘制一次到离屏 canvas，
+  运行时每帧仅一次 `drawImage`（相比原先每块约 10 次绘制调用，**降低约 10 倍开销**）
+- **方块空间索引** —— `Map<"col,row">` 取代 O(n) 线性查找
+- **视口裁剪** —— 只绘制屏幕范围内的方块与实体
+- **粒子数量上限** —— 防止长时间游玩内存膨胀
+
+### 音频
+
+- **双轨 BGM** —— 贝斯线 + 主旋律同时播放，8 首关卡主题各有音色
+- **星星变奏** —— 拿到星星时切到加速升调版本
+- **独立音量总线** —— 音效 / 音乐分别可调
+- **新增音效** —— 二段跳、连击、检查点、密室、评级
+
+---
+
+## 🛠️ 开发
+
+```bash
+npm install          # 安装依赖
+npm run dev          # 启动开发服务器 (http://localhost:3000)
+npm run lint         # TypeScript 类型检查
+npm run build        # 生产构建
+```
+
+### 自动化验证
+
+项目内置了一套端到端测试（使用 Puppeteer 驱动真实 Chrome）：
+
+```bash
+npm run verify           # 纯逻辑：关卡结构 / 生成器 / 评级 / 进度
+npm run verify:runtime   # 运行时：菜单、画布渲染、暂停、程序化关卡
+npm run verify:gameplay  # 玩法：Boss 战、密室、检查点、火焰形态
+npm run verify:physics   # 手感：可变跳跃高度、冲刺、土狼时间
+npm run verify:victory   # 结算：评级、解锁、存档持久化
+npm run verify:menu      # 菜单：滚动条、侧边白屏、键盘操作、可点击性
+npm run verify:mobile    # 响应式：手机 / 平板 / 桌面四种尺寸布局
+npm run verify:viewport  # 视口：菜单可滚动、游戏中不滚动
+npm run verify:camera    # 镜头：积分显示规则 + 相机平滑度（无跳变）
+npm run capture          # 截图各关卡到 shots/
+```
+
+> 浏览器测试需要本机安装 Chrome。若未找到会自动跳过。
+> 可通过 `CHROME_PATH` 环境变量指定浏览器路径。
+
+---
+
+## 📁 代码结构
+
+```
+src/
+├── types.ts              # 全部类型定义（关卡数据、实体、模式、评级）
+├── levels.ts             # 8 个手工关卡的声明式数据 + 密室定义
+├── generator.ts          # 程序化关卡生成（每日挑战 / 无尽模式）
+├── progress.ts           # 存档、解锁、评级算法
+├── App.tsx               # 应用外壳、HUD、模式与进度状态
+├── components/
+│   ├── GameCanvas.tsx    # 游戏引擎：物理、碰撞、AI、Boss、渲染
+│   ├── MainMenu.tsx      # 主菜单：关卡选择、模式、设置、教学
+│   ├── GameOverMenu.tsx  # 结算：评级、明细、统计
+│   ├── PauseMenu.tsx     # 暂停 + 快捷设置
+│   └── Controls.tsx      # 触屏虚拟按键
+└── utils/
+    ├── audio.ts          # Web Audio 8-bit 合成器（双轨 BGM）
+    └── textures.ts       # 方块贴图预渲染缓存
+```
+
+---
+
+## 🗂️ 数据驱动架构
+
+关卡不再是散落在代码里的 `if (c === 33)`，而是纯数据：
+
+```ts
+'1-5': {
+  title: '蘑菇岛',
+  theme: 'JUNGLE',
+  cols: 200,
+  floorType: 'PLANKS',
+  holes: [[30, 35], [68, 72]],
+  rects: [{ col: 14, row: 8, w: 5, h: 1, type: 'LOG' }],
+  blocks: [B(16, 8, 'QUESTION_BLOCK', 'MUSHROOM')],
+  enemies: [{ type: 'SLIME', col: 10, row: 12 }],
+  secret: mushroomSecret(),
+  parTime: 125,
+}
+```
+
+这让"新增关卡"变成写数据，也让程序化生成与每日挑战成为可能。
+
+---
+
+Made with ❤️ for AI Studio Build.

@@ -8,7 +8,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "verify": "node verify-logic.mjs",
+    "verify:runtime": "node verify-runtime.cjs",
+    "verify:gameplay": "node verify-gameplay.cjs",
+    "verify:physics": "node verify-physics.cjs",
+    "verify:victory": "node verify-victory.cjs",
+    "verify:menu": "node verify-menu.cjs",
+    "verify:mobile": "node verify-mobile.cjs",
+    "verify:viewport": "node verify-viewport.cjs",
+    "verify:camera": "node verify-camera.cjs",
+    "capture": "node capture.cjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
